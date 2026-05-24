@@ -2,8 +2,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include "include/vector1d.hh" 
+#include "include/vector2d.hh" 
 int main(){
-    int values[]= {1,2,3,4,5};
+    int values[]= {1,2,3,5,4};
     int value2[5] = {10,11,12,31,14};
 
     // initial data
@@ -26,8 +27,14 @@ int main(){
     free(vector.data);
     vector.length = 0;
     
-    free(vector2.data); // Tambahan: bebaskan juga memori vector2 agar tidak leak
+    free(vector2.data);
     vector2.length = 0;
-
+    // matrix untuk 2 array
+    auto matrix = Matrixlization::initializeMatrix(values,1,5);
+    std::cout<<"==Matrix 2D===\n";
+    Matrixlization::readMatrix(matrix);
+    Matrixlization::MedianMatrix(matrix);
+    Matrixlization::readMatrix(matrix);
+    Matrixlization::freeMatrix(matrix);
     return 0;
 }
